@@ -1,0 +1,25 @@
+{
+  "id": "wing-midlength-77l-ex01",
+  "title": "Midlength 77L",
+  "notes": "The finished sample board: shaped, with deck and bottom art, an EVA pad, straps, a handle and a foil box.",
+  "designer": {
+    "name": "Shapy examples",
+    "link": null
+  },
+  "licence": "CC-BY-NC-4.0",
+  "submitted": "2026-12-15",
+  "source": "example",
+  "mediaNote": "3D render from Shapy: this example has not been built yet.",
+  "comments": "This example hasn't been built yet, so there's no ride report.\n\nWhen a shaper shares a board, this is where they tell the story: how it rides, what they learned shaping and glassing it, and what they're proud of.",
+  "boardType": "wing",
+  "dims": {
+    "length": 1800.1,
+    "width": 533.4,
+    "thickness": 127
+  },
+  "volume": 76.94,
+  "weight": {
+    "kg": 5.61,
+    "defaultLayup": true
+  }
+}

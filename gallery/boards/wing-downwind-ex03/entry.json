@@ -1,0 +1,24 @@
+{
+  "id": "wing-downwind-ex03",
+  "title": "Downwind wing board",
+  "notes": "The built-in Downwind wingfoil template at its typical size, before any changes.",
+  "designer": {
+    "name": "Shapy examples",
+    "link": null
+  },
+  "licence": "CC-BY-NC-4.0",
+  "submitted": "2026-12-15",
+  "source": "example",
+  "mediaNote": "3D render from Shapy: this example has not been built yet.",
+  "boardType": "wing",
+  "dims": {
+    "length": 2200,
+    "width": 520,
+    "thickness": 155
+  },
+  "volume": 119.1,
+  "weight": {
+    "kg": 6.66,
+    "defaultLayup": true
+  }
+}

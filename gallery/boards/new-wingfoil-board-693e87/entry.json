@@ -1,0 +1,24 @@
+{
+  "id": "new-wingfoil-board-693e87",
+  "title": "New wingfoil board",
+  "notes": "First",
+  "comments": "Test",
+  "designer": {
+    "name": "Mozart",
+    "link": null
+  },
+  "licence": "CC-BY-NC-4.0",
+  "boardType": "wing",
+  "dims": {
+    "length": 1467,
+    "width": 606,
+    "thickness": 120
+  },
+  "volume": 64.58,
+  "weight": {
+    "kg": 4.24,
+    "defaultLayup": false
+  },
+  "submitted": "2026-12-29",
+  "source": "community"
+}

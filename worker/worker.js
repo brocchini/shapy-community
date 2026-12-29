@@ -38,18 +38,23 @@ export default {
   async fetch(request, env) {
     const cors = corsHeaders(request, env);
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
+    const path = new URL(request.url).pathname.replace(/\/+$/, '');
+    // Opening the Worker's address in a browser: a health check that also
+    // names any setting still missing (names only, never values).
+    if (request.method === 'GET' && path === '') {
+      const missing = ['GITHUB_TOKEN', 'TURNSTILE_SECRET', 'GITHUB_REPO'].filter((k) => !env[k]);
+      return json({ ok: !missing.length, service: 'shapy-gallery', ...(missing.length ? { missing } : { repo: env.GITHUB_REPO }) }, 200, cors);
+    }
     try {
       if (!cors['Access-Control-Allow-Origin']) throw new HttpError(403, 'This site may not submit to the gallery.');
       if (request.method !== 'POST') throw new HttpError(405, 'Use POST.');
       for (const k of ['GITHUB_TOKEN', 'TURNSTILE_SECRET', 'GITHUB_REPO']) {
         if (!env[k]) throw new HttpError(500, `The gallery service is missing its ${k} setting.`);
       }
-      const path = new URL(request.url).pathname.replace(/\/+$/, '');
       let out;
       if (path === '/start') out = await start(request, env);
       else if (path === '/file') out = await file(request, env);
       else if (path === '/finish') out = await finish(request, env);
-      else if (path === '' || path === '/') out = { ok: true, service: 'shapy-gallery' };
       else throw new HttpError(404, 'Not found.');
       return json(out, 200, cors);
     } catch (err) {

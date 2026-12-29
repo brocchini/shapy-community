@@ -1,0 +1,24 @@
+name: Ask a question
+description: How do I…? Why does Shapy…?
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The [user guide](https://brocchini.github.io/shapy/help.html) and its [Troubleshooting](https://brocchini.github.io/shapy/help.html#trouble) section may already answer it.
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+    validations:
+      required: true
+  - type: textarea
+    id: board
+    attributes:
+      label: Board or screenshots
+      description: A share link or screenshots, if the question is about a board.
+  - type: input
+    id: version
+    attributes:
+      label: Shapy version
+      description: Help → About Shapy.

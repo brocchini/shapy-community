@@ -1,0 +1,58 @@
+name: Report a problem
+description: Something in Shapy is wrong, broken or confusing.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. Everything you post here is public, so only attach boards you're happy for others to see.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, step by step, and what went wrong.
+      placeholder: "1. Opened the sample board\n2. Went to Rails and dragged station 3\n3. The bottom got a kink near the tail"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: board
+    attributes:
+      label: Board, screenshots or recording
+      description: "Drag screenshots in here. For the board, paste a share link (File → Share link…) or attach the design file (File → Export → Design file), zipped."
+  - type: input
+    id: version
+    attributes:
+      label: Shapy version
+      description: Help → About Shapy. Filled in for you when you start from Help → Report a problem… in Shapy.
+      placeholder: "3.22.0"
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: "Chrome on Windows laptop, Safari on iPhone, …"
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where in Shapy?
+      options:
+        - Start (size, templates, photos, import)
+        - Outline
+        - Profile (rocker, thickness)
+        - Rails and bottom
+        - Humps, deck and tail features
+        - 3D view
+        - Art and deck pad
+        - Build (layup, reinforcement, weight)
+        - Print and templates
+        - Exports (STL, STEP, DXF, PDF, …)
+        - Library, saving and share links
+        - AI assistant (extension or plugin)
+        - Somewhere else

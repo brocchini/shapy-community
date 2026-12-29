@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: User guide
+    url: https://brocchini.github.io/shapy/help.html
+    about: How every part of Shapy works, with a Troubleshooting section.
+  - name: Training videos
+    url: https://www.youtube.com/playlist?list=PLBD852-S0D3A
+    about: Short videos for each step and how-tos.
+  - name: Board & Hydrofoil Building group (Facebook)
+    url: https://www.facebook.com/share/g/1D5cuxqeM4/
+    about: Chat with other builders about shaping and building.

@@ -1,0 +1,32 @@
+name: Suggest a feature
+description: An idea for something new in Shapy, or a better way to do something.
+labels: ["idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please search the open issues first. If your idea is there, add a 👍 to it instead: the most wanted ideas get picked first.
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to do?
+      description: The board, build step or result you're after.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: How do you do it today?
+      description: In Shapy, in another program, or by hand.
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How it could work in Shapy. Sketches, photos or links to other tools help.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Shapy version
+      description: Help → About Shapy.

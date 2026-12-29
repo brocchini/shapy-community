@@ -1,0 +1,320 @@
+{
+ "version": 3,
+ "name": "Downwind wing board",
+ "boardType": "wing",
+ "units": "metric",
+ "dims": {
+  "length": 2200,
+  "width": 520,
+  "thickness": 154.99999999999997
+ },
+ "presetId": "wing-downwind",
+ "points": [
+  {
+   "x": 0,
+   "y": 130.00000000000003
+  },
+  {
+   "x": 484,
+   "y": 210.41800000000006
+  },
+  {
+   "x": 1144,
+   "y": 260.00000000000006
+  },
+  {
+   "x": 1584,
+   "y": 236.78200000000004
+  },
+  {
+   "x": 1919.94,
+   "y": 166.97200000000004
+  },
+  {
+   "x": 2112,
+   "y": 74.69800000000001
+  },
+  {
+   "x": 2200,
+   "y": 0,
+   "tan": "fixed",
+   "angle": -45
+  }
+ ],
+ "profile": {
+  "rocker": [
+   {
+    "u": 0,
+    "v": 88.2
+   },
+   {
+    "u": 0.0563,
+    "v": 56.8
+   },
+   {
+    "u": 0.1562,
+    "v": 21.4
+   },
+   {
+    "u": 0.2875,
+    "v": 4.8
+   },
+   {
+    "u": 0.6062,
+    "v": 8.4
+   },
+   {
+    "u": 0.8743,
+    "v": 64.3
+   },
+   {
+    "u": 0.9493,
+    "v": 106.9
+   },
+   {
+    "u": 0.9793,
+    "v": 137.2
+   },
+   {
+    "u": 1,
+    "v": 164.4
+   }
+  ],
+  "thickness": [
+   {
+    "u": 0,
+    "v": 66.7275160472305
+   },
+   {
+    "u": 0.0396,
+    "v": 92.42652222755761,
+    "tan": "fixed",
+    "angle": 15.6
+   },
+   {
+    "u": 0.2321,
+    "v": 146.83153531136227
+   },
+   {
+    "u": 0.3772,
+    "v": 153.26403685830786
+   },
+   {
+    "u": 0.5548,
+    "v": 150.92353629544328
+   },
+   {
+    "u": 0.6049,
+    "v": 155.00003727579676
+   },
+   {
+    "u": 0.7121,
+    "v": 144.50653475222535
+   },
+   {
+    "u": 0.874,
+    "v": 117.95502836688134
+   },
+   {
+    "u": 0.95,
+    "v": 88.25702122483868
+   },
+   {
+    "u": 1,
+    "v": 33.49550805529968
+   }
+  ]
+ },
+ "rails": {
+  "stations": [
+   {
+    "id": "tailend",
+    "u": 0.042,
+    "railHeight": 92,
+    "tuck": 40,
+    "chineBulge": 0,
+    "apex": 40,
+    "bevel": 8,
+    "roll": 0,
+    "topRadius": 8,
+    "bottomRadius": 1,
+    "dome": 2,
+    "belly": 0,
+    "vee": 0,
+    "concave": 0,
+    "doubleConcave": 0
+   },
+   {
+    "id": "tail",
+    "chineBulge": 0,
+    "belly": 0,
+    "vee": 0,
+    "concave": 0,
+    "doubleConcave": 0,
+    "u": 0.12,
+    "railHeight": 92,
+    "apex": 40,
+    "tuck": 40,
+    "bevel": 8,
+    "topRadius": 8,
+    "bottomRadius": 1,
+    "dome": 2,
+    "roll": 0
+   },
+   {
+    "id": "back",
+    "u": 0.285,
+    "railHeight": 91,
+    "tuck": 50,
+    "chineBulge": 0,
+    "apex": 44,
+    "bevel": 9,
+    "roll": 0,
+    "topRadius": 9,
+    "bottomRadius": 1,
+    "dome": 2.5,
+    "belly": 0,
+    "vee": 0,
+    "concave": 0,
+    "doubleConcave": 0
+   },
+   {
+    "id": "standing",
+    "chineBulge": 0,
+    "belly": 0,
+    "vee": 0,
+    "concave": 0,
+    "doubleConcave": 0,
+    "u": 0.45,
+    "railHeight": 90,
+    "apex": 50,
+    "tuck": 60,
+    "bevel": 10,
+    "topRadius": 10,
+    "bottomRadius": 2,
+    "dome": 3,
+    "roll": 0
+   },
+   {
+    "id": "front",
+    "u": 0.635,
+    "railHeight": 87,
+    "tuck": 55,
+    "chineBulge": 0,
+    "apex": 53,
+    "bevel": 12,
+    "roll": 0,
+    "topRadius": 12,
+    "bottomRadius": 3,
+    "dome": 3,
+    "belly": 2,
+    "vee": 3,
+    "concave": 0,
+    "doubleConcave": 0
+   },
+   {
+    "id": "nose",
+    "chineBulge": 0,
+    "belly": 4,
+    "vee": 6,
+    "concave": 0,
+    "doubleConcave": 0,
+    "u": 0.82,
+    "railHeight": 85,
+    "apex": 55,
+    "tuck": 50,
+    "bevel": 14,
+    "topRadius": 14,
+    "bottomRadius": 4,
+    "dome": 3,
+    "roll": 0
+   },
+   {
+    "id": "noseend",
+    "u": 0.928,
+    "railHeight": 85,
+    "tuck": 50,
+    "chineBulge": 0,
+    "apex": 55,
+    "bevel": 14,
+    "roll": 0,
+    "topRadius": 14,
+    "bottomRadius": 4,
+    "dome": 3,
+    "belly": 4,
+    "vee": 6,
+    "concave": 0,
+    "doubleConcave": 0
+   }
+  ]
+ },
+ "buoyancy": {
+  "weight": 0,
+  "water": "sea"
+ },
+ "foilBox": {
+  "on": true,
+  "model": "generic",
+  "lengthIn": 10,
+  "auto": true,
+  "offset": 0,
+  "centre": null,
+  "liftOffset": 150,
+  "colBehindCb": 120,
+  "stanceBy": "height",
+  "stance": null,
+  "riderHeight": 1750
+ },
+ "paint": {
+  "deck": {
+   "base": "#ffffff",
+   "baseRole": null,
+   "scheme": null,
+   "finish": null,
+   "sand": 30,
+   "carbon": "#141518",
+   "layers": []
+  },
+  "bottom": {
+   "base": "#ffffff",
+   "baseRole": null,
+   "scheme": null,
+   "finish": null,
+   "sand": 30,
+   "carbon": "#141518",
+   "layers": []
+  },
+  "pad": {
+   "on": false,
+   "x0": null,
+   "x1": null,
+   "margin": 20,
+   "corner": 40,
+   "frontCurve": 0,
+   "backCurve": 0,
+   "kick": false,
+   "kickLen": 110,
+   "kickHeight": 30,
+   "template": "twoTone",
+   "slots": [
+    "black",
+    "lime",
+    "grey",
+    "white"
+   ],
+   "groove": "diamond",
+   "thickness": 6,
+   "sheet": "1000x1500"
+  }
+ },
+ "refs": [],
+ "fittings": {
+  "strapsOn": false,
+  "straps": [],
+  "span": 160,
+  "handleOn": false,
+  "handle": null,
+  "handleLen": 130
+ },
+ "edited": false
+}

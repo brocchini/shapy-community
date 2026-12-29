@@ -1,0 +1,24 @@
+{
+  "id": "wing-allround-ex02",
+  "title": "All-round wing board",
+  "notes": "The built-in All-round wingfoil template at its typical size, before any changes.",
+  "designer": {
+    "name": "Shapy examples",
+    "link": null
+  },
+  "licence": "CC-BY-NC-4.0",
+  "submitted": "2026-12-15",
+  "source": "example",
+  "mediaNote": "3D render from Shapy: this example has not been built yet.",
+  "boardType": "wing",
+  "dims": {
+    "length": 1575,
+    "width": 620,
+    "thickness": 125
+  },
+  "volume": 83.14,
+  "weight": {
+    "kg": 5.45,
+    "defaultLayup": true
+  }
+}

@@ -1,0 +1,58 @@
+# Community gallery: checks every pull request that adds or changes a board,
+# and publishes gallery/ to GitHub Pages (https://brocchini.github.io/shapy-community/gallery/)
+# whenever main changes. Shapy's gallery reads gallery/index.json from there.
+name: Gallery
+
+on:
+  pull_request:
+    paths: ['gallery/**', 'tools/build-gallery.mjs', '.github/workflows/gallery.yml']
+  push:
+    branches: [main]
+    paths: ['gallery/**', 'tools/build-gallery.mjs', '.github/workflows/gallery.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gallery-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check the boards
+        run: node tools/build-gallery.mjs --check
+      - name: Submissions only touch their own board folder
+        if: startsWith(github.head_ref, 'gallery/')
+        run: |
+          id="${GITHUB_HEAD_REF#gallery/}"
+          other=$(git diff --name-only "origin/${GITHUB_BASE_REF}...HEAD" | grep -v "^gallery/boards/${id}/" || true)
+          if [ -n "$other" ]; then echo "This submission changes files outside gallery/boards/${id}/:"; echo "$other"; exit 1; fi
+          echo "Only gallery/boards/${id}/ changes."
+
+  publish:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}gallery/
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the gallery
+        run: node tools/build-gallery.mjs
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

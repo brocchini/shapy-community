@@ -28,6 +28,12 @@ What helps most:
 
 [Ask a question](../../issues/new?template=question.yml), or post in the [Board & Hydrofoil Building group on Facebook](https://www.facebook.com/share/g/1D5cuxqeM4/). The [user guide](https://brocchini.github.io/shapy/help.html) and its [Troubleshooting](https://brocchini.github.io/shapy/help.html#trouble) section answer many questions already.
 
+## Community gallery
+
+The boards in Shapy's **Community gallery** (in Shapy: **File → Community gallery…**) live in [`gallery/boards/`](gallery/boards), one folder per board: its photos and videos of the built board, the Shapy file if the shaper shared it, and `entry.json` with the name, credit, licence and the shaper's comments. Each board carries its own licence (Creative Commons), chosen by the person who shared it.
+
+To share a board, use **Submit to gallery…** in Shapy. Every submission arrives here as a pull request and only appears in the gallery once it has been reviewed and merged. To ask for a board to be taken down, [open an issue](../../issues/new?template=question.yml) with its name.
+
 ## Security and privacy
 
 Shapy keeps your boards in your browser and uploads nothing; see the [privacy section of the guide](https://brocchini.github.io/shapy/help.html#privacy). If you find a security problem, please don't post it in a public issue: use **Security → Report a vulnerability** on this repository so it stays private.

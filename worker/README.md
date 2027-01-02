@@ -13,7 +13,7 @@ The service can only **add** a new board folder through a pull request. It can't
    - `GITHUB_TOKEN` (Secret): the token from step 2
    - `TURNSTILE_SECRET` (Secret): the secret key from step 1
    - `GITHUB_REPO` (Text): `brocchini/shapy-community`
-5. Open the Worker's address (`https://shapy-gallery.<account>.workers.dev`). It should show `{"ok":true,"service":"shapy-gallery"}`.
+5. Open the Worker's address (`https://shapy-gallery.<account>.workers.dev`). It should show `{"ok":true,"service":"shapy-gallery","repo":"brocchini/shapy-community"}`. If it lists `missing` settings, add those.
 6. Shapy needs the Worker's address and the Turnstile **site key** in `js/gallerySubmit.js` (`GALLERY_SUBMIT`). Both are public; the secrets stay in Cloudflare.
 
 Optional settings: `BOARDS_DIR` (default `gallery/boards`), `BASE_BRANCH` (default `main`), `ALLOWED_ORIGINS` (default `https://brocchini.github.io`).

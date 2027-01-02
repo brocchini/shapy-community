@@ -38,18 +38,23 @@ export default {
   async fetch(request, env) {
     const cors = corsHeaders(request, env);
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
+    const path = new URL(request.url).pathname.replace(/\/+$/, '');
+    // Opening the Worker's address in a browser: a health check that also
+    // names any setting still missing (names only, never values).
+    if (request.method === 'GET' && path === '') {
+      const missing = ['GITHUB_TOKEN', 'TURNSTILE_SECRET', 'GITHUB_REPO'].filter((k) => !env[k]);
+      return json({ ok: !missing.length, service: 'shapy-gallery', ...(missing.length ? { missing } : { repo: env.GITHUB_REPO }) }, 200, cors);
+    }
     try {
       if (!cors['Access-Control-Allow-Origin']) throw new HttpError(403, 'This site may not submit to the gallery.');
       if (request.method !== 'POST') throw new HttpError(405, 'Use POST.');
       for (const k of ['GITHUB_TOKEN', 'TURNSTILE_SECRET', 'GITHUB_REPO']) {
         if (!env[k]) throw new HttpError(500, `The gallery service is missing its ${k} setting.`);
       }
-      const path = new URL(request.url).pathname.replace(/\/+$/, '');
       let out;
       if (path === '/start') out = await start(request, env);
       else if (path === '/file') out = await file(request, env);
       else if (path === '/finish') out = await finish(request, env);
-      else if (path === '' || path === '/') out = { ok: true, service: 'shapy-gallery' };
       else throw new HttpError(404, 'Not found.');
       return json(out, 200, cors);
     } catch (err) {
@@ -281,12 +286,21 @@ async function github(env, method, path, body, stream = false) {
     init.body = stream ? body : JSON.stringify(body);
     if (stream) init.duplex = 'half';
   }
-  const r = await fetch(`${api}/repos/${env.GITHUB_REPO}${path}`, init);
+  // GitHub now and then answers 500/502 for a moment (seen on opening the pull
+  // request right after its branch): try again up to twice, a second or two
+  // apart. A streamed file can't be sent twice, so blobs aren't retried.
+  let r;
+  for (let attempt = 0; ; attempt++) {
+    r = await fetch(`${api}/repos/${env.GITHUB_REPO}${path}`, init);
+    if (r.status < 500 || stream || attempt >= 2) break;
+    await new Promise((res) => setTimeout(res, 1000 * (attempt + 1)));
+  }
   const out = await r.json().catch(() => ({}));
   if (!r.ok) {
     console.error('GitHub', method, path, r.status, out.message);
     if (r.status === 401 || r.status === 403) throw new HttpError(502, 'The gallery service can\'t reach GitHub right now (token refused).');
     if (r.status === 422 && path === '/git/blobs') throw new HttpError(400, 'A file wasn\'t valid base64.');
+    if (r.status >= 500) throw new HttpError(502, 'GitHub had a hiccup. Please press Submit again in a minute.');
     throw new HttpError(502, `GitHub said: ${out.message || r.status}`);
   }
   return out;

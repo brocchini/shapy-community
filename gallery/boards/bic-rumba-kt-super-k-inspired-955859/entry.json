@@ -1,0 +1,24 @@
+{
+  "id": "bic-rumba-kt-super-k-inspired-955859",
+  "title": "Bic Rumba KT Super K inspired",
+  "notes": "5'10\"x21 1/2\" 77L-Midlength about 6 kg.",
+  "comments": "This was my first mid length , I recycled an old Bic Rumba, Kept the deck lamination and glassed bottom with carbon and E glass. Works fine for wind 14kn and above, I weight 73kg.",
+  "designer": {
+    "name": "Mozart",
+    "link": null
+  },
+  "licence": "CC-BY-NC-4.0",
+  "boardType": "wing",
+  "dims": {
+    "length": 1778,
+    "width": 520.7,
+    "thickness": 127.11
+  },
+  "volume": 78.61,
+  "weight": {
+    "kg": 5.78,
+    "defaultLayup": true
+  },
+  "submitted": "2027-01-02",
+  "source": "community"
+}

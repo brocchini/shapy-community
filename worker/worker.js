@@ -286,12 +286,21 @@ async function github(env, method, path, body, stream = false) {
     init.body = stream ? body : JSON.stringify(body);
     if (stream) init.duplex = 'half';
   }
-  const r = await fetch(`${api}/repos/${env.GITHUB_REPO}${path}`, init);
+  // GitHub now and then answers 500/502 for a moment (seen on opening the pull
+  // request right after its branch): try again up to twice, a second or two
+  // apart. A streamed file can't be sent twice, so blobs aren't retried.
+  let r;
+  for (let attempt = 0; ; attempt++) {
+    r = await fetch(`${api}/repos/${env.GITHUB_REPO}${path}`, init);
+    if (r.status < 500 || stream || attempt >= 2) break;
+    await new Promise((res) => setTimeout(res, 1000 * (attempt + 1)));
+  }
   const out = await r.json().catch(() => ({}));
   if (!r.ok) {
     console.error('GitHub', method, path, r.status, out.message);
     if (r.status === 401 || r.status === 403) throw new HttpError(502, 'The gallery service can\'t reach GitHub right now (token refused).');
     if (r.status === 422 && path === '/git/blobs') throw new HttpError(400, 'A file wasn\'t valid base64.');
+    if (r.status >= 500) throw new HttpError(502, 'GitHub had a hiccup. Please press Submit again in a minute.');
     throw new HttpError(502, `GitHub said: ${out.message || r.status}`);
   }
   return out;
